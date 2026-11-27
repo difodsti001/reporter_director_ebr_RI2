@@ -1025,7 +1025,6 @@ function render(data) {
     renderInterpretacion(data),
     renderAvance(data),
     renderEnfasis(data),
-    renderAnalisisNoDisponible(data),
   );
   if (data.lectura_por_nivel) nodos.push(renderLecturaPorNivel(data));
   else nodos.push(renderLecturaPorNivelOmitida());
@@ -1354,12 +1353,12 @@ function renderEnfasis(data) {
   return section;
 }
 
-/* "5. Dificultades que persisten, naturaleza de los cambios y logros
+/* (No se muestra: sin datos comparativos de F2.) "Dificultades que persisten, naturaleza de los cambios y logros
  * consolidados": hoy la base no tiene los objetos de F2 que los sustentan
  * (tipo de cambio, situaciones comparativas, dificultades persistentes de
  * V1 y progresión global), y los documentos prohíben reconstruirlos. */
 function renderAnalisisNoDisponible() {
-  const section = sectionCard("5. Dificultades que persisten, naturaleza de los cambios y logros consolidados");
+  const section = sectionCard("5, 5-bis y 6. Dificultades que persisten, naturaleza de los cambios y logros consolidados");
   parrafo(
     section,
     "Esta versión del reporte todavía no incluye la lectura sobre las dificultades que persisten desde la situación " +
@@ -1370,9 +1369,9 @@ function renderAnalisisNoDisponible() {
   return section;
 }
 
-/* "7. Lectura diferenciada por nivel educativo" */
+/* "5. Lectura diferenciada por nivel educativo" */
 function renderLecturaPorNivel(data) {
-  const section = sectionCard("7. Lectura diferenciada por nivel educativo");
+  const section = sectionCard("5. Lectura diferenciada por nivel educativo");
   const lectura = data.lectura_por_nivel || {};
   const niveles = lectura.niveles || [];
 
@@ -1401,14 +1400,14 @@ function renderLecturaPorNivel(data) {
 
 /* Bajo umbral: la lectura por nivel se omite (adenda 8.2) */
 function renderLecturaPorNivelOmitida() {
-  const section = sectionCard("7. Lectura diferenciada por nivel educativo");
+  const section = sectionCard("5. Lectura diferenciada por nivel educativo");
   emptyNote(section, "La cobertura no permite una lectura diferenciada confiable por nivel educativo.");
   return section;
 }
 
-/* "8. Lo que conviene contrastar con otras evidencias" */
+/* "6. Lo que conviene contrastar con otras evidencias" */
 function renderContraste(data) {
-  const section = sectionCard("8. Lo que conviene contrastar con otras evidencias durante la RTC 2");
+  const section = sectionCard("6. Lo que conviene contrastar con otras evidencias durante la RTC 2");
   tablaSimple(
     section,
     [
@@ -1422,9 +1421,9 @@ function renderContraste(data) {
   return section;
 }
 
-/* "9. Preguntas movilizadoras para la RTC 2" */
+/* "7. Preguntas movilizadoras para la RTC 2" */
 function renderPreguntasRTC(data) {
-  const section = sectionCard("9. Preguntas movilizadoras para la RTC 2");
+  const section = sectionCard("7. Preguntas movilizadoras para la RTC 2");
   const preguntas = data.preguntas_rtc || [];
   if (!preguntas.length) {
     emptyNote(section, "Sin preguntas movilizadoras disponibles.");
@@ -1437,17 +1436,17 @@ function renderPreguntasRTC(data) {
   return section;
 }
 
-/* "10. Síntesis del análisis para la RTC 2" (en bajo umbral: "Hipótesis
+/* "8. Síntesis del análisis para la RTC 2" (en bajo umbral: "Hipótesis
  * para el análisis de la RTC 2", adenda 8.2) */
 function renderSintesis(data) {
-  const section = sectionCard(`10. ${data.titulo_sintesis || "Síntesis del análisis para la RTC 2"}`);
+  const section = sectionCard(`8. ${data.titulo_sintesis || "Síntesis del análisis para la RTC 2"}`);
   parrafo(section, data.sintesis_institucional || "Sin síntesis disponible.");
   return section;
 }
 
-/* "11. Información sobre la cobertura y el alcance del reporte" */
+/* "9. Información sobre la cobertura y el alcance del reporte" */
 function renderCobertura(data) {
-  const section = sectionCard("11. Información sobre la cobertura y el alcance del reporte");
+  const section = sectionCard("9. Información sobre la cobertura y el alcance del reporte");
   const n = data.n_comparaciones_validas ?? 0;
   const total = data.n_docentes_activos ?? 0;
 
